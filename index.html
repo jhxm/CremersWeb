@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cremers Web Builder</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="logo">Cremers <span>Web Co.</span></div>
+      <div class="page-tabs" id="pageTabs"></div>
+      <button class="add-page-btn" onclick="addPage()">+ Page</button>
+    </div>
+    <div class="topbar-right">
+      <button class="view-btn active" id="viewDesktop" onclick="setView('desktop')">🖥 Desktop</button>
+      <button class="view-btn" id="viewTablet" onclick="setView('tablet')">⬜ Tablet</button>
+      <button class="view-btn" id="viewMobile" onclick="setView('mobile')">📱 Mobile</button>
+      <button class="export-btn" onclick="exportHTML()">⬇ Export HTML</button>
+      <button class="publish-btn" onclick="showPreview()">▶ Preview</button>
+    </div>
+  </div>
+  <div class="workspace">
+    <!-- Left sidebar -->
+    <div class="sidebar-left">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Components</div>
+        <input class="search-input" placeholder="Search..." oninput="filterComponents(this.value)" />
+      </div>
+      <div class="components-list scrollbar" id="componentsList"></div>
+    </div>
+    <!-- Canvas -->
+    <div class="canvas-wrapper" id="canvasWrapper">
+      <div class="canvas-frame desktop" id="canvasFrame">
+        <div class="canvas-drop-zone" id="dropZone"></div>
+      </div>
+    </div>
+    <!-- Right sidebar -->
+    <div class="sidebar-right scrollbar" id="propsPanel">
+      <div class="empty-props">Select a component to edit its properties</div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="builder.js"></script>
+</body>
+</html>
